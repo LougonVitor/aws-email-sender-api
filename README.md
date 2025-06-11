@@ -10,10 +10,10 @@ This project is a RESTful API developed with **Spring Boot** and **Java 17**, fo
 
 ## Technologies Used
 
-- **Java 17**
-- **Spring Boot**
-- **AWS SES**
-- **Clean Architecture**
+- **Java 17** ☕
+- **Spring Boot** 🌱
+- **AWS SES** 📧
+- **Clean Architecture** 🧼🏛️
 
 ## How It Works
 
