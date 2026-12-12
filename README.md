@@ -21,6 +21,39 @@ This project is a RESTful API developed with **Spring Boot** and **Java 17**, fo
 2. The application processes the request and uses **AWS SES** to send the email.
 3. It returns a status indicating whether the sending was successful or failed.
 
+## Architecture
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant Ctrl as EmailSenderController
+    participant App as EmailSenderService
+    participant GW as EmailSenderGateway (port)
+    participant SES as SesEmailSender (adapter)
+    participant AWS as AWS SES
+    C->>Ctrl: POST /api/email
+    Ctrl->>App: sendEmail(to, subject, body)
+    App->>GW: sendEmail(...)
+    GW->>SES: implementation
+    SES->>AWS: SendEmailRequest
+    AWS-->>SES: response
+    Ctrl-->>C: success / error status
+```
+
+## Project Structure
+
+```
+src/main/java/com/lougon/emailservice/
+├── controllers/            # EmailSenderController (REST endpoint)
+├── application/            # EmailSenderService
+├── core/
+│   ├── usecase/            # EmailSenderUserCase contract
+│   ├── models/             # EmailRequest
+│   └── exceptions/         # EmailServiceException
+├── adapters/               # EmailSenderGateway (port to the outside world)
+└── infrastructure/ses/     # AWS SES configuration and implementation
+```
+
 ## Request Example
 
 ```json
@@ -46,11 +79,11 @@ aws.ses.region= ${REGION_AWS_SES}
 
 1. Clone this repository:
    ```sh
-   git clone https://github.com/LougonVitor/aws-email-service
+   git clone https://github.com/LougonVitor/aws-email-sender-api
    ```
 2. Navigate to the project folder:
    ```sh
-   cd aws-email-service
+   cd aws-email-sender-api
    ```
 3. Run the project with **Maven**:
    ```sh
